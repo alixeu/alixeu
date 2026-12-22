@@ -1,3 +1,4 @@
+
 name: contribution-fx
 
 on:
@@ -8,18 +9,25 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: contribution-fx
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: Sur1ive/contribution-fx@v1
+      - name: Generate contribution graph
+        uses: Sur1ive/contribution-fx@v1
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/contribution-fx.svg?theme=fx2&label=true
             dist/contribution-fx-dark.svg?theme=fx2&label=true&mode=dark
 
-      - uses: crazy-max/ghaction-github-pages@v5
+      - name: Publish SVG
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
           build_dir: dist
