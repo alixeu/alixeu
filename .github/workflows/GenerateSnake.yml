@@ -16,8 +16,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/contribution-fx.svg?theme=fx2&speed=1.5&label=true
-            dist/contribution-fx-dark.svg?theme=fx2&speed=1.5&label=true&mode=dark
+            dist/contribution-fx.svg?theme=fx2&label=true
+            dist/contribution-fx-dark.svg?theme=fx2&label=true&mode=dark
 
       - uses: crazy-max/ghaction-github-pages@v5
         with:
